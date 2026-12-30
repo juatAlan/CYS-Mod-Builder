@@ -1,0 +1,117 @@
+<!-- Encrypted with F.R.W.N.D -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CYS Mod Builder</title>
+<style>
+body{background:#121212;color:#e6e6e6;font-family:sans-serif;margin:16px;}
+a{color:#8ab4f8;}
+button,input,select{background:#1e1e1e;color:#e6e6e6;border:1px solid #555;padding:4px 8px;}
+button{cursor:pointer;}
+button:disabled{opacity:0.5;cursor:default;}
+hr{border:0;border-top:1px solid #333;margin:14px 0;}
+code{background:#1e1e1e;padding:1px 4px;}
+#p_sheep,#p_upg{background:#181818;border:1px solid #444;padding:10px;margin-bottom:12px;}
+#rules_box>div{background:#1d1d1d;border:1px solid #444;padding:6px;margin-bottom:6px;}
+</style>
+</head>
+<body>
+<h1>Count Your Sheep Mod Builder</h1>
+<p>Upload your <code>Count Your Sheep.x86_64</code>, <code>.exe</code>, or <code>.pck</code> file to stack custom sheep and upgrades.</p>
+<div style="margin-bottom:10px;">
+<input type="file" id="f_pck" accept=".x86_64,.pck,.exe">
+<span id="s_file">No file loaded.</span>
+</div>
+<div style="margin-bottom:12px;">
+<button id="b_dl" disabled>Download Patched File</button>
+<span id="s_msg"></span>
+</div>
+<hr>
+<div style="margin-bottom:12px;">
+<button id="b_sheep">Custom Sheep</button>
+<button id="b_upg">Custom Upgrade</button>
+</div>
+<div id="p_sheep" style="display:none;">
+<h3>New Custom Sheep</h3>
+<div><label>Name: <input id="cs_name" type="text" value="My Sheep"></label></div>
+<div><label>Spawn Chance (%): <input id="cs_chance" type="number" step="0.5" min="0.1" max="100" value="15"></label></div>
+<div><label>Scale: <input id="cs_scale" type="number" step="0.1" min="0.1" max="10" value="1.0"></label></div>
+<div><label>Normal Image: <input id="cs_img1" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div><label>Missed/Hit Image (optional): <input id="cs_img2" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div><label><input id="cs_await" type="checkbox" checked> Await Input?</label></div>
+<div><label>Input Key: <select id="cs_key">
+<option value="LeftClick">LeftClick</option>
+<option value="RightClick">RightClick</option>
+<option value="MiddleClick">MiddleClick</option>
+<option value="Space">Space</option>
+<option value="Q">Q</option><option value="W">W</option><option value="E">E</option><option value="R">R</option>
+<option value="A">A</option><option value="S">S</option><option value="D">D</option><option value="F">F</option>
+<option value="Z">Z</option><option value="X">X</option><option value="C">C</option><option value="V">V</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select> or custom: <input id="cs_keyc" type="text" size="6" placeholder="e.g. G"></label></div>
+<div><label>Score on Count: <input id="cs_sg" type="number" value="1"></label> <label>Anxiety on Count: <input id="cs_ag" type="number" step="0.5" value="-1"></label></div>
+<div><label>Score on Miss: <input id="cs_sm" type="number" value="0"></label> <label>Anxiety on Miss: <input id="cs_am" type="number" step="0.5" value="5"></label></div>
+<div style="margin-top:8px;"><button id="cs_add">Add Custom Sheep</button></div>
+</div>
+<div id="p_upg" style="display:none;">
+<h3>New Custom Upgrade</h3>
+<div><label>Name: <input id="cu_name" type="text" value="My Upgrade"></label></div>
+<div><label>Description: <input id="cu_desc" type="text" size="40" value="Does something cool."></label></div>
+<div><label>Icon Image: <input id="cu_img" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div>
+<label>Type: <select id="cu_type">
+<option value="normal">Modifier</option>
+<option value="start">Starting Modifier</option>
+<option value="wildcard">Wildcard</option>
+</select></label>
+<label>Rarity: <select id="cu_rarity">
+<option value="0">Normal</option>
+<option value="1">Rare</option>
+<option value="2">Hard</option>
+</select></label>
+<label><input id="cu_rep" type="checkbox" checked> Repeatable</label>
+</div>
+<div style="margin:8px 0;">
+<label><input type="radio" name="cu_mode" value="simple" checked> Simple</label>
+<label><input type="radio" name="cu_mode" value="advanced"> Advanced</label>
+</div>
+<div id="cu_simple">
+<label>Stat: <select id="cu_stat"></select></label>
+<label>Op: <select id="cu_op"><option value="+">+</option><option value="-">-</option><option value="*">*</option><option value="=">=</option></select></label>
+<label>Value: <input id="cu_val" type="number" step="0.1" value="5"></label>
+<label>Duration (0=perm, sheep): <input id="cu_dur" type="number" min="0" value="0"></label>
+</div>
+<div id="cu_adv" style="display:none;">
+<div style="margin-bottom:6px;">
+<span>Presets: </span>
+<button type="button" id="pr_wolf">Until 10 Sheep: Wolf -10 Anx</button>
+<button type="button" id="pr_5th">Every 5th Sheep: +2 Sheep</button>
+<button type="button" id="pr_flash">On Flash: Phase -1</button>
+<button type="button" id="pr_burst">On Pick: Spawn 3 (1s wait)</button>
+</div>
+<div id="rules_box"></div>
+<button type="button" id="b_add_rule">+ Add Rule Block</button>
+</div>
+<div style="margin-top:8px;"><button id="cu_add">Add Custom Upgrade</button></div>
+</div>
+<hr>
+<h3>Stacked Mods</h3>
+<div><b>Custom Sheep:</b> <ul id="l_sheep"></ul></div>
+<div><b>Custom Upgrades:</b> <ul id="l_upg"></ul></div>
+<hr>
+<div style="display:flex;align-items:center;gap:8px;margin-top:14px;">
+<img src="ptr.png" width="110" height="202" alt="">
+<a href="https://store.steampowered.com/app/4120770/The_Keyhole/" target="_blank" rel="noopener"><button type="button" style="font-size:16px;padding:10px 16px;">Wishlist the Keyhole on Steam</button></a>
+<a href="https://buymeacoffee.com/memodev" target="_blank" rel="noopener"><button type="button" style="font-size:16px;padding:10px 16px;">Buy Me a Coffee</button></a>
+</div>
+<hr>
+<div style="margin-top:12px;">
+<button id="b_export" type="button" style="font-size:15px;padding:8px 16px;">Export (Select CYS Folder)</button>
+<button id="b_inplace" type="button" style="font-size:14px;padding:8px 12px;">Patch File In Place</button>
+<span id="s_exp"></span>
+<input type="file" id="f_exp" webkitdirectory multiple style="display:none;">
+</div>
+<script src="app.js"></script>
+</body>
+</html>
